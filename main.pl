@@ -1,6 +1,6 @@
 #!/usr/bin/perl -w
 #
-#     sfdc - Compile SFD files into someting useful
+#     sfdc - Compile SFD files into something useful
 #     Copyright (C) 2003-2005 Martin Blom <martin@blom.org>
 #     
 #     This program is free software; you can redistribute it and/or
@@ -731,7 +731,7 @@ sub parse_proto ( $$$ ) {
 
 	# eliminate double spaces 
     $$prototype{'value'} =~ s/\s+/ /g;
-	# eliminate spaces befor registers
+	# eliminate spaces before registers
     $$prototype{'value'} =~ s/,\s+([ad][0-7])/,${1}/g;
 	# eliminate spaces after opening brackets
     $$prototype{'value'} =~ s/\(\s+([^,)]+)/\(${1}/g;
@@ -754,15 +754,15 @@ sub parse_proto ( $$$ ) {
     @array = (reverse $str) =~ / \)( (?: [^()]* | (?0) )* )\( /xg;
 
     $registers = reverse $array[0];
-    $registers =~ s/^\s+|\s+$//g;   # trim whitspaces
+    $registers =~ s/^\s+|\s+$//g;   # trim whitespaces
     $arguments = reverse $array[1];
-    $arguments =~ s/^\s+|\s+$//g;   # trim whitspaces
+    $arguments =~ s/^\s+|\s+$//g;   # trim whitespaces
 
     $name = substr($str, 0, index($str, "(" . $arguments . ")"));
-    $name =~ s/^\s+|\s+$//g; # trim whitspaces
+    $name =~ s/^\s+|\s+$//g; # trim whitespaces
     $return = substr($name, 0, rindex($name, " "));
     $name = substr($name, rindex($name, " "));
-    $name =~ s/^\s+|\s+$//g; # trim whitspaces
+    $name =~ s/^\s+|\s+$//g; # trim whitespaces
 
     # Nuke whitespaces from the register specification
     $registers =~ s/\s//;
@@ -988,7 +988,7 @@ sub BEGIN {
     }
     
 
-### check_output: Check if the file will be reopended by open_output ##########
+### check_output: Check if the file will be reopened by open_output ##########
 
     sub will_close_output ( $$ ) {
       my $sfd      = shift;

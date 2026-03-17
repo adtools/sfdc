@@ -139,7 +139,7 @@
 .if n .ad l
 .nh
 .SH "NAME"
-sfdc \- Compile SFD files into someting useful
+sfdc \- Compile SFD files into something useful
 .SH "SYNOPSIS"
 .IX Header "SYNOPSIS"
 sfdc [options] file1.sfd [file2.sfd ...]
@@ -262,7 +262,7 @@ Just loads and parses the \s-1SFD\s0 file. This is the default.
 .IP "\fB\-\-output\fR" 8
 .IX Item "--output"
 Specifies where the result will be stored. The following escape
-sequencies are allowed in the file name. If the sequence \fB\f(CB%f\fB\fR is
+sequences are allowed in the file name. If the sequence \fB\f(CB%f\fB\fR is
 present in the name, a new file will be created for each function
 processed.
 .RS 8
@@ -271,7 +271,7 @@ processed.
 The library base variable name (\f(CW\*(C`DOSBase\*(C'\fR, for example).
 .IP "\fB\f(CB%f\fB\fR" 4
 .IX Item "%f"
-The current funcion name (\f(CW\*(C`Open\*(C'\fR, for example).
+The current function name (\f(CW\*(C`Open\*(C'\fR, for example).
 .IP "\fB\f(CB%l\fB\fR" 4
 .IX Item "%l"
 The name of the library or device (\fIdos.library\fR, for example).
@@ -334,7 +334,7 @@ The basis for all work performed by \fIsfdc\fR is the \fB\s-1SFD\s0\fR file, whi
 contains all required information about the module and the functions
 provided. From this information, \fIsfdc\fR can:
 .IP "\(bu" 4
-Generate an old-style \fB\s-1FD\s0\fR file for futher processing with other tools.
+Generate an old-style \fB\s-1FD\s0\fR file for further processing with other tools.
 .IP "\(bu" 4
 Generate a \fBC prototype file\fR, such as those normally found in the
 \&\fIInclude/clib/\fR directory.
