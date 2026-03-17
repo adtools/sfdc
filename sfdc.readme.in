@@ -1,4 +1,4 @@
-Short:        Compile SFD files into someting useful (v@PACKAGE_VERSION@)
+Short:        Compile SFD files into something useful (v@PACKAGE_VERSION@)
 Author:       Martin Blom <martin@blom.org>
 Uploader:     Martin Blom <martin@blom.org>
 Type:         dev/gcc
@@ -13,7 +13,7 @@ The basis for all work performed by sfdc is the SFD file, which contains
 all required information about the module and the functions provided.
 From this information, sfdc can:
 
-*   Generate an old-style FD file for futher processing with other
+*   Generate an old-style FD file for further processing with other
     tools.
 
 *   Generate a C prototype file, such as those normally found in the

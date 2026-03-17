@@ -1,6 +1,6 @@
 #!/usr/bin/perl -w
 #
-#     sfdc - Compile SFD files into someting useful
+#     sfdc - Compile SFD files into something useful
 #     Copyright (C) 2003-2005 Martin Blom <martin@blom.org>
 #     
 #     This program is free software; you can redistribute it and/or
@@ -731,7 +731,7 @@ sub parse_proto ( $$$ ) {
 
 	# eliminate double spaces 
     $$prototype{'value'} =~ s/\s+/ /g;
-	# eliminate spaces befor registers
+	# eliminate spaces before registers
     $$prototype{'value'} =~ s/,\s+([ad][0-7])/,${1}/g;
 	# eliminate spaces after opening brackets
     $$prototype{'value'} =~ s/\(\s+([^,)]+)/\(${1}/g;
@@ -754,15 +754,15 @@ sub parse_proto ( $$$ ) {
     @array = (reverse $str) =~ / \)( (?: [^()]* | (?0) )* )\( /xg;
 
     $registers = reverse $array[0];
-    $registers =~ s/^\s+|\s+$//g;   # trim whitspaces
+    $registers =~ s/^\s+|\s+$//g;   # trim whitespaces
     $arguments = reverse $array[1];
-    $arguments =~ s/^\s+|\s+$//g;   # trim whitspaces
+    $arguments =~ s/^\s+|\s+$//g;   # trim whitespaces
 
     $name = substr($str, 0, index($str, "(" . $arguments . ")"));
-    $name =~ s/^\s+|\s+$//g; # trim whitspaces
+    $name =~ s/^\s+|\s+$//g; # trim whitespaces
     $return = substr($name, 0, rindex($name, " "));
     $name = substr($name, rindex($name, " "));
-    $name =~ s/^\s+|\s+$//g; # trim whitspaces
+    $name =~ s/^\s+|\s+$//g; # trim whitespaces
 
     # Nuke whitespaces from the register specification
     $registers =~ s/\s//;
@@ -988,7 +988,7 @@ sub BEGIN {
     }
     
 
-### check_output: Check if the file will be reopended by open_output ##########
+### check_output: Check if the file will be reopened by open_output ##########
 
     sub will_close_output ( $$ ) {
       my $sfd      = shift;
@@ -3819,7 +3819,7 @@ BEGIN {
         $reg =~ s/-/\//g;
         
         # check for some possible 64bit types and fix registers if possible
-        # first verify that it's not pointer the regsister isn;t an adress register and a register pair
+        # first verify that it's not pointer the regsister isn;t an address register and a register pair
         # isn't already defined.
         if(($type !~ m/\*/) && ($reg !~ m/^a.*|^d\d\/d\d$/))
         {
@@ -5459,7 +5459,7 @@ __END__
 
 =head1 NAME
 
-sfdc - Compile SFD files into someting useful
+sfdc - Compile SFD files into something useful
 
 =head1 SYNOPSIS
 
@@ -5628,7 +5628,7 @@ Just loads and parses the SFD file. This is the default.
 =item B<--output> 
 
 Specifies where the result will be stored. The following escape
-sequencies are allowed in the file name. If the sequence B<%f> is
+sequences are allowed in the file name. If the sequence B<%f> is
 present in the name, a new file will be created for each function
 processed.
 
@@ -5640,7 +5640,7 @@ The library base variable name (C<DOSBase>, for example).
 
 =item B<%f>
 
-The current funcion name (C<Open>, for example).
+The current function name (C<Open>, for example).
 
 =item B<%l>
 
@@ -5729,7 +5729,7 @@ provided. From this information, F<sfdc> can:
 
 =item *
 
-Generate an old-style B<FD> file for futher processing with other tools.
+Generate an old-style B<FD> file for further processing with other tools.
 
 
 =item *
