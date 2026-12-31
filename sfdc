@@ -184,6 +184,7 @@ Getopt::Long::Configure ("bundling");
 
 my $gateprefix = '';
 my $help       = '0';
+my $include_private = 0;
 my $libarg     = 'none';
 my $libprefix  = '';
 my $sdi        = '0';
@@ -198,6 +199,7 @@ my $version    = '0';
 GetOptions ('addvectors=s' => \$addvectors,
             'gateprefix=s' => \$gateprefix,
             'help|h'       => \$help,
+            'include-private' => \$include_private,
             'libarg=s'     => \$libarg,
             'libprefix=s'  => \$libprefix,
             'sdi'          => \$sdi,
@@ -1205,10 +1207,7 @@ BEGIN {
       my $prototype = $params{'prototype'};
       my $sfd       = $self->{SFD};
       
-      # Don't process private functions
-      if ($prototype->{private}) {
-          return;
-      }
+      return if $prototype->{private} && !$include_private;
       
       if ($self->{VERSION} != $$prototype{'version'}) {
           $self->{VERSION} = $$prototype{'version'};
@@ -2926,10 +2925,7 @@ BEGIN {
       my $prototype = $params{'prototype'};
       my $sfd       = $self->{SFD};
 
-      # Don't process private functions
-      if ($prototype->{private}) {
-          return;
-      }
+      return if $prototype->{private} && !$include_private;
       
       if ($$prototype{'type'} eq 'varargs') {
           if ($prototype->{subtype} eq 'tagcall') {
@@ -3755,10 +3751,7 @@ BEGIN {
       my $function_start = $$prototype{'return'} ." __" . $$prototype{'funcname'} . "(__reg(\"a6\") struct Library * ";
       my $function = $function_start;
       
-      if ($$prototype{private})
-      {
-        return;
-      }
+      return if $prototype->{private} && !$include_private;
       # Handle VarArgs functions
       
       if ($$prototype{'type'} eq 'varargs')
@@ -5470,6 +5463,7 @@ sfdc [options] file1.sfd [file2.sfd ...]
     --addvectors=TYPE       Add default functions
     --gateprefix=PREFIX     Prefix for gatestub functions
     --help -h               Show full help message and exit
+    --include-private       Include private functions in clib and macros
     --libarg=LOCATION       Where to pass the libbase
     --libprefix=PREFIX      Prefix for library functions
     --sdi                   SDI header compatibility mode
@@ -5503,7 +5497,11 @@ generating gatestubs or gateproto files.
 
 Show the full help message and exit.
 
-    
+=item B<--include-private>
+
+Include functions marked C<==private> in B<clib> and B<macros> headers.
+By default these headers only include public functions.
+
 =item B<--libarg>
 
 Specifies where to place the library base argument when generating
