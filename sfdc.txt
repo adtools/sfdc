@@ -1,5 +1,5 @@
 [1mNAME[0m
-    sfdc - Compile SFD files into someting useful
+    sfdc - Compile SFD files into something useful
 
 [1mSYNOPSIS[0m
     sfdc [options] file1.sfd [file2.sfd ...]
@@ -114,13 +114,13 @@
 
     [1m--output[0m
             Specifies where the result will be stored. The following escape
-            sequencies are allowed in the file name. If the sequence [1m%f[0m is
+            sequences are allowed in the file name. If the sequence [1m%f[0m is
             present in the name, a new file will be created for each
             function processed.
 
             [1m%b[0m  The library base variable name ("DOSBase", for example).
 
-            [1m%f[0m  The current funcion name ("Open", for example).
+            [1m%f[0m  The current function name ("Open", for example).
 
             [1m%l[0m  The name of the library or device ([36mdos.library[0m, for
                 example).
@@ -174,7 +174,7 @@
     all required information about the module and the functions provided.
     From this information, [36msfdc[0m can:
 
-    *   Generate an old-style [1mFD[0m file for futher processing with other
+    *   Generate an old-style [1mFD[0m file for further processing with other
         tools.
 
     *   Generate a [1mC prototype file[0m, such as those normally found in the

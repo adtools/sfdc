@@ -90,7 +90,7 @@ BEGIN {
         $reg =~ s/-/\//g;
         
         # check for some possible 64bit types and fix registers if possible
-        # first verify that it's not pointer the regsister isn;t an adress register and a register pair
+        # first verify that it's not pointer the regsister isn;t an address register and a register pair
         # isn't already defined.
         if(($type !~ m/\*/) && ($reg !~ m/^a.*|^d\d\/d\d$/))
         {

@@ -5,7 +5,7 @@ Name        	: gg-%{Name}
 Version     	: %{Version}
 Release     	: 1
 
-Summary     	: Compile SFD files into someting useful
+Summary     	: Compile SFD files into something useful
 Group       	: Development/Tools
 Copyright   	: GPL
 URL         	: http://www.lysator.liu.se/~lcs/files/gg-cross/
@@ -23,7 +23,7 @@ The basis for all work performed by sfdc is the SFD file, which contains
 all required information about the module and the functions provided.
 From this information, sfdc can:
 
-*   Generate an old-style FD file for futher processing with other
+*   Generate an old-style FD file for further processing with other
     tools.
 
 *   Generate a C prototype file, such as those normally found in the
