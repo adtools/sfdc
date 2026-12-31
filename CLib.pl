@@ -64,10 +64,7 @@ BEGIN {
       my $prototype = $params{'prototype'};
       my $sfd       = $self->{SFD};
       
-      # Don't process private functions
-      if ($prototype->{private}) {
-          return;
-      }
+      return if $prototype->{private} && !$include_private;
       
       if ($self->{VERSION} != $$prototype{'version'}) {
           $self->{VERSION} = $$prototype{'version'};

@@ -48,10 +48,7 @@ BEGIN {
       my $prototype = $params{'prototype'};
       my $sfd       = $self->{SFD};
 
-      # Don't process private functions
-      if ($prototype->{private}) {
-          return;
-      }
+      return if $prototype->{private} && !$include_private;
       
       if ($$prototype{'type'} eq 'varargs') {
           if ($prototype->{subtype} eq 'tagcall') {

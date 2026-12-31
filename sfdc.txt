@@ -8,6 +8,7 @@
         --addvectors=TYPE       Add default functions
         --gateprefix=PREFIX     Prefix for gatestub functions
         --help -h               Show full help message and exit
+        --include-private       Include private functions in clib and macros
         --libarg=LOCATION       Where to pass the libbase
         --libprefix=PREFIX      Prefix for library functions
         --sdi                   SDI header compatibility mode
@@ -30,6 +31,10 @@
             generating gatestubs or gateproto files.
 
     [1m--help[0m  Show the full help message and exit.
+
+    [1m--include-private[0m
+            Include functions marked "==private" in [1mclib[0m and [1mmacros[0m headers.
+            By default these headers only include public functions.
 
     [1m--libarg[0m
             Specifies where to place the library base argument when

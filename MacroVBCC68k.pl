@@ -25,10 +25,7 @@ BEGIN {
       my $function_start = $$prototype{'return'} ." __" . $$prototype{'funcname'} . "(__reg(\"a6\") void * ";
       my $function = $function_start;
       
-      if ($$prototype{private})
-      {
-        return;
-      }
+      return if $prototype->{private} && !$include_private;
       # Handle VarArgs functions
       
       if ($$prototype{'type'} eq 'varargs')

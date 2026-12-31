@@ -184,6 +184,7 @@ Getopt::Long::Configure ("bundling");
 
 my $gateprefix = '';
 my $help       = '0';
+my $include_private = 0;
 my $libarg     = 'none';
 my $libprefix  = '';
 my $sdi        = '0';
@@ -198,6 +199,7 @@ my $version    = '0';
 GetOptions ('addvectors=s' => \$addvectors,
             'gateprefix=s' => \$gateprefix,
             'help|h'       => \$help,
+            'include-private' => \$include_private,
             'libarg=s'     => \$libarg,
             'libprefix=s'  => \$libprefix,
             'sdi'          => \$sdi,

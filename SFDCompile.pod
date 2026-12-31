@@ -15,6 +15,7 @@ sfdc [options] file1.sfd [file2.sfd ...]
     --addvectors=TYPE       Add default functions
     --gateprefix=PREFIX     Prefix for gatestub functions
     --help -h               Show full help message and exit
+    --include-private       Include private functions in clib and macros
     --libarg=LOCATION       Where to pass the libbase
     --libprefix=PREFIX      Prefix for library functions
     --sdi                   SDI header compatibility mode
@@ -48,7 +49,11 @@ generating gatestubs or gateproto files.
 
 Show the full help message and exit.
 
-    
+=item B<--include-private>
+
+Include functions marked C<==private> in B<clib> and B<macros> headers.
+By default these headers only include public functions.
+
 =item B<--libarg>
 
 Specifies where to place the library base argument when generating
