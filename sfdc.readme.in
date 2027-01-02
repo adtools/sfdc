@@ -2,9 +2,10 @@ Short:        Compile SFD files into something useful (v@PACKAGE_VERSION@)
 Author:       Martin Blom <martin@blom.org>
 Uploader:     Martin Blom <martin@blom.org>
 Type:         dev/gcc
-Requires:     perl
+Requires:     Perl
 Version:      @PACKAGE_VERSION@
-Architecture: all
+Architecture: generic
+URL:          https://github.com/adtools/sfdc
 
 sfdc is an open source replacement for Amiga, Inc.'s sfd tool,
 distributed with NDK 3.9. It is also an replacement for fd2inline.
