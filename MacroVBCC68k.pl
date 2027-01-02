@@ -22,7 +22,7 @@ BEGIN {
       
       my $regswap = "";
       
-      my $function_start = $$prototype{'return'} ." __" . $$prototype{'funcname'} . "(__reg(\"a6\") void * ";
+      my $function_start = $$prototype{'return'} ." __" . $$prototype{'funcname'} . "(__reg(\"a6\") void *";
       my $function = $function_start;
       
       if ($$prototype{private})
@@ -141,25 +141,22 @@ BEGIN {
             }
           }
         }
-        $function .= ", __reg(\"" . $reg . "\") " . $$prototype{'args'}[$arg] . " ";
+        $function .= ", __reg(\"" . $reg . "\") " . $$prototype{'args'}[$arg];
       }
       
-           
-      $function .= sprintf ") = \"%s\\tjsr\\t-%ld(a6)\";",$regswap,$$prototype{"bias"};
-      
-      # check for return type of pointer to function
-      
-      if ($function =~ m/^(.*)\(\*\)\((.*?)\)(.*);$/)
+      my $funcasm = sprintf "\"%s\\tjsr\\t-%ld(a6)\";\n", $regswap, $$prototype{"bias"};
+
+      # check for return type of pointer to function (only inspect the return type)
+      if ($$prototype{'return'} =~ m/^(.*)\(\*\)\((.*?)\)$/)
       {
         my $type = $1;
         my $returnfunc = $2;
-        my $func = $3;
-        my ($funcbody,$funcasm) = split("=",$func);
-        print "$type (*$funcbody)($returnfunc) = $funcasm;\n" 
+        my $funcbody = substr($function, length($$prototype{'return'}) + 1);
+        print "${type}(*${funcbody}))(${returnfunc})=${funcasm}";
       }
       else
       {
-        print "$function\n";
+        print "${function})=${funcasm}";
       }
       
       print "#define $$prototype{'funcname'}(";
